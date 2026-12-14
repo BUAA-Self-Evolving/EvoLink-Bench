@@ -39,7 +39,6 @@ release/
 
 # Local clones of external benchmark/framework repositories
 frameworks/
-baseline/hermes-agent/
 baseline/prime-agent/
 baseline/adaptive-auto-harness/
 baseline/opencode/

@@ -15,7 +15,7 @@ Project-authored code is released under the MIT License in the root `LICENSE` fi
 
 | Baseline | Repository | Pinned revision |
 | --- | --- | --- |
-| Hermes | https://github.com/NousResearch/hermes-agent | `53873bfae5dfdd5f1af5cb6203a441f6e75330c1` |
+| Hermes | https://github.com/NousResearch/hermes-agent | `53873bfae5dfdd5f1af5cb6203a441f6e75330c1` (bundled source; one-commit patch on upstream parent `fce30d818e2a1833e99bb12160ccec648e8b2661`; MIT) |
 | Prime Agent | https://github.com/PrimeIntellect-ai/prime-agent | `163dd5798cd40e86b540aa9ecb68201920a83a1b` |
 | Adaptive Auto-Harness | https://github.com/A-EVO-Lab/a-evolve | `17bc9ebb7d4d142af1b109b43ef160031967cc9a` |
 | OpenCode | https://github.com/anomalyco/opencode | `df23b7f9488a38e6f8064a0739d4f8cde86d7cfb` |
@@ -23,7 +23,7 @@ Project-authored code is released under the MIT License in the root `LICENSE` fi
 | DeepSeek Harness | https://github.com/deepseek-ai/deepseek-harness | `d743267388641bc76f17c45ce8b4c231aed1d32c` |
 | ZCode | https://github.com/zai-org/ZCode | `aac4755666d09fdcd70272fcf063c077a639015f` |
 
-These entries document provenance for evaluated integrations. They do not imply that complete upstream repositories or model assets are bundled here.
+These entries document provenance for evaluated integrations. Hermes is bundled at its exact evaluated source tree because the patched commit is not fetchable from the upstream remote. Other complete upstream repositories and model assets are not bundled here.
 
 ## Compatibility modules
 

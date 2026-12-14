@@ -81,7 +81,8 @@
   },
   "source": {
     "path": "baseline/hermes-agent",
-    "revision": "53873bfae5dfdd5f1af5cb6203a441f6e75330c1"
+    "revision": "53873bfae5dfdd5f1af5cb6203a441f6e75330c1",
+    "archive_sha256": "fd28cae82bef62351647ce7c1e0899030b89a18611a54bdec0911a869b6eac0e"
   },
   "environment": {
     "inherit": [
@@ -122,8 +123,12 @@
       "skills/.usage.json",
       "skills/.usage.json.lock"
     ],
-    "guard_paths": ["config.yaml"],
-    "seed_files": ["config.yaml"],
+    "guard_paths": [
+      "config.yaml"
+    ],
+    "seed_files": [
+      "config.yaml"
+    ],
     "enforce_turn_freeze": true
   },
   "evolution": {

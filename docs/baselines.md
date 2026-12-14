@@ -1,6 +1,6 @@
 # Baseline setup
 
-The adapters are part of this source tree. Third-party agent repositories are not vendored. Obtain them separately at the revisions recorded in their manifests; an arbitrary latest checkout is not equivalent to an evaluated revision.
+The adapters are part of this source tree. The exact Hermes source used by this release is included at `baseline/hermes-agent`; the manifest checks its source-tree SHA-256 before each run. The other baseline repositories are not bundled and must be obtained at the revisions recorded in their manifests. A current upstream checkout is not automatically equivalent to an evaluated revision.
 
 | Baseline ID | Expected source directory | Adapter build recipe |
 | --- | --- | --- |
@@ -12,13 +12,21 @@ The adapters are part of this source tree. Third-party agent repositories are no
 
 Upstream repository addresses and declared revisions are in [THIRD_PARTY.md](../THIRD_PARTY.md). For example:
 
+The repository includes the exact Hermes source tree for pinned revision `53873bfae5dfdd5f1af5cb6203a441f6e75330c1`. Clone EvoLink-Bench normally; no separate Hermes clone or checkout is needed. The pin is a one-commit change on upstream parent `fce30d818e2a1833e99bb12160ccec648e8b2661`. The manifest verifies the included source tree by SHA-256 because the patched commit is not available from the upstream remote. Do not enable `allow_revision_mismatch` to bypass this check.
+
+On Windows, enable Git long-path support before cloning because Hermes includes deeply nested documentation paths:
+
+```powershell
+git config --global core.longpaths true
+```
+
+Build the image from the repository root:
+
 ```bash
-git clone https://github.com/NousResearch/hermes-agent.git baseline/hermes-agent
-git -C baseline/hermes-agent checkout 53873bfae5dfdd5f1af5cb6203a441f6e75330c1
 docker build -t evolink-hermes:0.1 -f baseline/adapters/hermes/Dockerfile .
 ```
 
-The manifest verifies the source revision and clean tree. Do not enable `allow_revision_mismatch` merely to silence a version error. A Docker build command may download sizeable language toolchains and dependencies; it is not part of the small offline smoke setup.
+The image build downloads Hermes dependencies and language toolchains; it is separate from the small offline smoke setup.
 
 Other standard image builds, after obtaining their pinned source:
 
